@@ -1,0 +1,10 @@
+{
+  "description": "Manage shared household electricity with clear meter readings, recharges, contributions, and balances so everyone knows what they use and owe.",
+  "robots": {
+    "index": false
+  },
+  "accessibility": {
+    "addBypassLinks": false,
+    "ignoreReducedMotion": false
+  }
+}

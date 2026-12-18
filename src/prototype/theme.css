@@ -1,0 +1,102 @@
+/* HouseMeter prototype theme, adapted from the Figma Make export.
+   Tailwind is imported once from src/app/globals.css.
+   Inter is self-hosted by next/font and exposed as --font-inter. */
+
+@theme inline {
+  --font-sans: var(--font-inter), Inter, sans-serif;
+  --color-canvas: var(--hm-canvas);
+  --color-panel: var(--hm-panel);
+  --color-ink: var(--hm-ink);
+  --color-muted: var(--hm-muted);
+  --color-line: var(--hm-line);
+  --color-green: var(--hm-green);
+  --color-mint: var(--hm-mint);
+  --color-soft: var(--hm-soft);
+  --color-amber: var(--hm-amber);
+  --color-sand: var(--hm-sand);
+}
+
+@layer base {
+  :root {
+    --hm-canvas: #f6f8f7;
+    --hm-panel: #ffffff;
+    --hm-ink: #101828;
+    --hm-muted: #566475;
+    --hm-line: #e4eae7;
+    --hm-green: #087650;
+    --hm-mint: #e4f6ed;
+    --hm-soft: #f0f4f2;
+    --hm-amber: #8d4c0a;
+    --hm-sand: #fff3df;
+  }
+
+  [data-theme='dark'] {
+    color-scheme: dark;
+    --hm-canvas: #111a19;
+    --hm-panel: #192524;
+    --hm-ink: #f0f7f3;
+    --hm-muted: #b1c1bd;
+    --hm-line: #344541;
+    --hm-green: #77ddb0;
+    --hm-mint: #203e33;
+    --hm-soft: #253330;
+    --hm-amber: #ffd08d;
+    --hm-sand: #483420;
+  }
+
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+
+  body { @apply bg-canvas font-sans text-sm text-ink; }
+  button:not(:disabled), summary { cursor: pointer; }
+  button:disabled { cursor: not-allowed; }
+
+  :where(a, button, input, select, textarea, summary, [role='button'], [role='tab'], [role='menuitem']):focus-visible {
+    outline: 2px solid var(--hm-green);
+    outline-offset: 3px;
+  }
+
+  .skip-link {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  .skip-link:focus-visible {
+    position: fixed;
+    top: 0.75rem;
+    left: 0.75rem;
+    z-index: 80;
+    width: auto;
+    height: auto;
+    margin: 0;
+    overflow: visible;
+    clip: auto;
+    padding: 0.6rem 0.9rem;
+    border-radius: 0.5rem;
+    background: var(--hm-ink);
+    color: var(--hm-canvas);
+    font-weight: 650;
+    outline: 2px solid var(--hm-green);
+    outline-offset: 3px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      scroll-behavior: auto !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
